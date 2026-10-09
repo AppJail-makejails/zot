@@ -1,0 +1,6 @@
+ARG zot_from=ghcr.io/appjail-makejails/zot
+ARG zot_tag=latest
+
+OPTION container=boot
+OPTION overwrite=force
+OPTION from=${zot_from}:${zot_tag}
