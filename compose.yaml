@@ -1,0 +1,36 @@
+services:
+  zot:
+    image: ghcr.io/appjail-makejails/zot:15.1
+    restart: unless-stopped
+    ports:
+      - 5000:5000/tcp
+    volumes:
+      - /containers/zot/var_db_zot:/var/db/zot
+    environment:
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: zot
+  description: zot is an OCI image registry that allows you to store, manage, and share container images.
+  category: DevOps
+  upstream_url: https://github.com/project-zot/zot
+  web_url: https://zotregistry.dev
+  appjail: true
+  docs:
+    ports:
+      "5000": Web UI
+    volumes:
+      /var/db/zot:
+        desc: Registry images and blobs
+        level: primary
+    env:
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
