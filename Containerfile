@@ -36,6 +36,8 @@ RUN echo -e '{\n\
     }\n\
 }\n' > /usr/local/etc/zot/config.json
 
+VOLUME /var/db/zot
+
 COPY entrypoint.sh /entrypoint.sh
 
 RUN chmod +x /entrypoint.sh

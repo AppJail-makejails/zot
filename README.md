@@ -163,6 +163,12 @@ The UI is served at the server root. Open `http://zot:5000/` in a browser.
 * `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
 * `UMASK` (default: `0022`): Override default umask setting.
 
+### Volumes
+
+| Name | Owner | Group | Perm | Type | Mountpoint |
+| --- | --- | --- | --- | --- | --- |
+| appjail-4cd7ee76b0-var_db_zot | `${PUID}` | `${PGID}` | - | - | /var/db/zot |
+
 ## OCI Configuration
 
 ```yaml
