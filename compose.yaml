@@ -1,6 +1,6 @@
 services:
   zot:
-    image: ghcr.io/appjail-makejails/zot:15.1
+    image: ghcr.io/appjail-makejails/zot:15.2
     restart: unless-stopped
     ports:
       - 5000:5000/tcp
